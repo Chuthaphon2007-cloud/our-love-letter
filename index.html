@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff0f5">
+<title>Open When You Love Me — For เบ๊บ ♡</title>
+<style>
+:root{--pink:#e989aa;--deep:#a94f73;--rose:#f8c8d8;--ink:#704b5a;--paper:#fffdfd;--soft:#fff2f6;--gold:#d6a96b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(145deg,#fff8fa,#ffeaf1 55%,#fff8f1);overflow-x:hidden}
+button{font:inherit}
+#petals{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.petal{position:absolute;top:-40px;opacity:.65;animation:fall linear forwards;filter:drop-shadow(0 2px 2px #d77b9840)}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(520deg);opacity:.05}}
+main{position:relative;z-index:1;width:min(760px,100%);margin:auto;padding:28px 16px 55px}
+header{text-align:center;padding:18px 8px 25px}
+.kicker{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#bd7890;font-weight:700}
+h1{font-family:Georgia,serif;font-size:clamp(2.4rem,10vw,4.4rem);line-height:.98;font-weight:500;color:var(--deep);margin:14px 0}
+.subtitle{color:#986f7e;font-size:.98rem}
+.card{background:#ffffffd9;border:1px solid #f5d4df;border-radius:28px;padding:clamp(19px,5vw,38px);box-shadow:0 18px 55px #a94f7318;backdrop-filter:blur(9px);margin-bottom:17px}
+.center{text-align:center}
+.eyebrow{font-size:.75rem;letter-spacing:.13em;color:#b77b8f;text-transform:uppercase;font-weight:700}
+.envelope-area{padding:8px 0 4px}
+.envelope{width:min(290px,78vw);height:190px;position:relative;border:0;background:none;cursor:pointer;filter:drop-shadow(0 12px 13px #a94f7330);transition:.25s}
+.envelope:hover{transform:translateY(-4px)}
+.env-back{position:absolute;inset:17px 0 0;background:#f6b8ca;border-radius:12px}
+.env-front{position:absolute;inset:56px 0 0;background:#fbd5df;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:0 0 12px 12px}
+.flap{position:absolute;inset:17px 0 auto;height:108px;background:#f0a6bd;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .65s;z-index:3}
+.seal{position:absolute;z-index:4;top:86px;left:calc(50% - 23px);width:46px;height:46px;border-radius:50%;background:#fff8fa;display:grid;place-items:center;font-size:24px;color:#c56c8d;box-shadow:0 3px 8px #c77e9660}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}
+.btn{border:0;border-radius:999px;padding:12px 21px;font-weight:700;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.primary{background:linear-gradient(135deg,#ec9ab5,#d97799);color:white;box-shadow:0 7px 18px #d8759840}
+.secondary{background:#fff0f4;color:var(--deep);border:1px solid #f2cbd8}
+.muted{color:#a77e8d;font-size:.88rem}
+.hidden{display:none!important}
+#letter{animation:riseIn .65s ease both}
+@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+h2{font-family:Georgia,serif;font-size:clamp(1.7rem,6vw,2.3rem);font-weight:500;color:var(--deep);text-align:center;margin:4px 0 20px}
+.letter-copy{font-size:1rem;line-height:2;white-space:pre-line}
+.signature{text-align:right;font-family:Georgia,serif;font-style:italic;color:#ad5e7d;font-size:1.25rem;margin-top:24px}
+.ornament{text-align:center;color:#e5a0b6;letter-spacing:.45em;margin:19px 0}
+.counter{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:17px}
+.countbox{background:var(--soft);border:1px solid #f5dbe3;border-radius:18px;padding:14px 7px;text-align:center}
+.countbox strong{display:block;font-family:Georgia,serif;font-size:clamp(1.5rem,6vw,2.2rem);font-weight:500;color:var(--deep);font-variant-numeric:tabular-nums}
+.countbox span{font-size:.75rem;color:#a67b8a}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:17px}
+.photo{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#ffe4ec,#fff4f6);border:1px dashed #e9b7c8;display:grid;place-items:center;text-align:center;color:#b1788d;padding:12px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo span{font-size:.85rem;line-height:1.5}
+.photo input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.photo small{display:block;font-size:.72rem;margin-top:5px}
+.photo-tools{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:13px}
+.secret-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+.secret-tab{border:1px solid #f0cbd7;background:#fff6f8;color:#a45d79;border-radius:999px;padding:9px 13px;cursor:pointer;font-size:.88rem}
+.secret-tab.active{background:#d981a0;color:white;border-color:#d981a0}
+.secret-page{background:#fff7f9;border:1px solid #f5dce4;border-radius:20px;padding:20px;min-height:145px;line-height:1.9;white-space:pre-line;animation:riseIn .35s ease}
+.secret-page h3{font-family:Georgia,serif;color:#a95072;font-size:1.35rem;font-weight:500;margin:0 0 10px}
+.footer{text-align:center;color:#b27d8e;font-size:.82rem;padding:10px}
+.music-note{font-size:.78rem;color:#a77e8d;text-align:center;margin-top:10px}
+@media(max-width:430px){.counter{gap:6px}.countbox{padding:12px 3px}.photo-grid{gap:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="petals" aria-hidden="true"></div>
+<main>
+<header>
+  <div class="kicker">a little love letter, made just for you</div>
+  <h1>Open When<br>You Love Me</h1>
+  <div class="subtitle">ถึงเบ๊บ…มีบางอย่างที่เค้าอยากบอก ♡</div>
+</header>
+
+<section class="card center" id="intro">
+  <div class="eyebrow">sealed with love</div>
+  <div class="envelope-area">
+    <button class="envelope" id="envelope" aria-label="เปิดซองจดหมาย">
+      <span class="env-back"></span><span class="flap"></span><span class="env-front"></span><span class="seal">♡</span>
+    </button>
+  </div>
+  <p class="muted">ซองจดหมายฉบับนี้เป็นของเบ๊บคนเดียวเลยนะ</p>
+  <button class="btn primary" id="openBtn">เปิดจดหมายของเค้า 💌</button>
+</section>
+
+<div id="content" class="hidden">
+  <section class="card" id="letter">
+    <div class="eyebrow center">to my favorite person</div>
+    <h2>ถึงเบ๊บที่รักของเค้า ♡</h2>
+    <div class="letter-copy">สุขสันต์วันครบรอบนะเบ๊บ 💗
+
+เค้าอยากให้เบ๊บรู้ไว้ว่า ตั้งแต่มีเบ๊บเข้ามา วันธรรมดาหลาย ๆ วันของเค้าก็กลายเป็นวันที่พิเศษขึ้นมาได้ แค่ได้คุย ได้หัวเราะ หรือได้รู้ว่ายังมีกันอยู่ตรงนี้ หัวใจเค้าก็อบอุ่นขึ้นแล้ว
+
+ขอบคุณที่เป็นทั้งรอยยิ้ม ความน่ารัก และความสบายใจของเค้า ขอบคุณทุกช่วงเวลาที่เราได้ใช้ด้วยกัน ไม่ว่าจะเป็นเรื่องเล็กน้อยแค่ไหน เค้าก็อยากเก็บมันไว้เป็นความทรงจำของเรา
+
+เค้าอาจจะมีมุมงอแง มีวันที่พูดไม่เก่ง หรือบางครั้งก็ไม่รู้จะบอกความรู้สึกยังไง แต่ขอให้เบ๊บมั่นใจนะว่าเบ๊บมีความหมายกับเค้ามากแค่ไหน เค้าอยากเรียนรู้กันไปเรื่อย ๆ อยากดูแลความรักของเราให้ดี และอยากเป็นคนที่ทำให้เบ๊บยิ้มได้ในวันที่เหนื่อย
+
+ถ้าเลือกได้อีกกี่ครั้ง เค้าก็ยังอยากมีเบ๊บอยู่ในเรื่องราวของเค้า อยากสร้างความทรงจำใหม่ ๆ อยากฉลองวันครบรอบครั้งต่อไป และครั้งต่อ ๆ ไปด้วยกัน
+
+รักเบ๊บนะ มากกว่าที่ข้อความนี้จะบอกได้หมดเลย ♡</div>
+    <div class="signature">รักเบ๊บเสมอ, จากเค้า ♡</div>
+    <div class="ornament">♡　✿　♡</div>
+    <div class="center"><button class="btn secondary" id="scrollSecrets">ยังมีข้อความลับอีกนะ ✨</button></div>
+  </section>
+
+  <section class="card center">
+    <div class="eyebrow">our time together</div>
+    <h2>ทุกวันที่มีเบ๊บ ♡</h2>
+    <p class="muted">ตั้งแต่วันที่ 5 มกราคม 2025 จนถึงวันนี้</p>
+    <div class="counter" aria-live="polite">
+      <div class="countbox"><strong id="days">—</strong><span>วัน</span></div>
+      <div class="countbox"><strong id="months">—</strong><span>เดือน</span></div>
+      <div class="countbox"><strong id="years">—</strong><span>ปี</span></div>
+    </div>
+    <p class="muted" id="sinceLine"></p>
+  </section>
+
+  <section class="card">
+    <div class="eyebrow center">our little gallery</div>
+    <h2>รูปความทรงจำของเรา 📷</h2>
+    <p class="muted center">แตะช่องรูปเพื่อเลือกรูปคู่จากเครื่อง รูปจะแสดงในหน้านี้บนอุปกรณ์ที่เลือก</p>
+    <div class="photo-grid">
+      <label class="photo"><span>♡ รูปที่ 1<small>แตะเพื่อเพิ่มรูปคู่</small></span><input type="file" accept="image/*" data-photo="0"></label>
+      <label class="photo"><span>♡ รูปที่ 2<small>แตะเพื่อเพิ่มรูปคู่</small></span><input type="file" accept="image/*" data-photo="1"></label>
+      <label class="photo"><span>♡ รูปที่ 3<small>แตะเพื่อเพิ่มรูปคู่</small></span><input type="file" accept="image/*" data-photo="2"></label>
+      <label class="photo"><span>♡ รูปที่ 4<small>แตะเพื่อเพิ่มรูปคู่</small></span><input type="file" accept="image/*" data-photo="3"></label>
+    </div>
+    <div class="photo-tools"><button class="btn secondary" id="clearPhotos">ล้างรูปที่เพิ่มไว้</button></div>
+  </section>
+
+  <section class="card" id="secrets">
+    <div class="eyebrow center">just between us</div>
+    <h2>ข้อความลับถึงเบ๊บ 💌</h2>
+    <p class="muted center">เลือกเปิดทีละข้อความนะ เค้าซ่อนไว้ให้เบ๊บโดยเฉพาะ</p>
+    <div class="secret-nav">
+      <button class="secret-tab active" data-page="0">เปิดเมื่อคิดถึง</button>
+      <button class="secret-tab" data-page="1">เปิดเมื่อเหนื่อย</button>
+      <button class="secret-tab" data-page="2">เปิดเมื่อสงสัย</button>
+      <button class="secret-tab" data-page="3">เปิดไว้ยิ้ม</button>
+    </div>
+    <article class="secret-page" id="secretPage">
+      <h3>ถ้าเบ๊บกำลังคิดถึงเค้า…</h3>
+      เค้าก็อยากให้เบ๊บรู้ว่า มีคนคนหนึ่งกำลังคิดถึงเบ๊บอยู่เหมือนกันนะ อยากกอด อยากคุย อยากเล่าเรื่องเล็ก ๆ ในแต่ละวันให้ฟัง ไว้เราได้เจอกันเมื่อไหร่ ขอเก็บกอดนาน ๆ เลยนะ ♡
+    </article>
+  </section>
+</div>
+<div class="footer">made with all my love, for เบ๊บ only ✿</div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+function openLetter(){
+  $('#envelope').classList.add('open');
+  setTimeout(()=>{$('#intro').classList.add('hidden');$('#content').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});},430);
+}
+$('#envelope').addEventListener('click',openLetter);
+$('#openBtn').addEventListener('click',openLetter);
+$('#scrollSecrets').addEventListener('click',()=>$('#secrets').scrollIntoView({behavior:'smooth',block:'center'}));
+
+// Anniversary counter: start date 5 January 2025, based on local calendar dates.
+function updateCounter(){
+  const start = new Date(2025,0,5);
+  const now = new Date();
+  const today = new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const days = Math.max(0,Math.floor((today-start)/86400000));
+  let years = today.getFullYear()-start.getFullYear();
+  let months = today.getMonth()-start.getMonth();
+  let dayPart = today.getDate()-start.getDate();
+  if(dayPart<0){months--;dayPart += new Date(today.getFullYear(),today.getMonth(),0).getDate();}
+  if(months<0){years--;months+=12;}
+  $('#days').textContent=days.toLocaleString('th-TH');
+  $('#months').textContent=(years*12+months).toLocaleString('th-TH');
+  $('#years').textContent=years.toLocaleString('th-TH');
+  $('#sinceLine').textContent=`วันนี้เราเดินทางด้วยกันมาแล้ว ${days.toLocaleString('th-TH')} วัน และยังมีวันดี ๆ รอเราอยู่อีกเยอะเลย`;
+}
+updateCounter();
+
+// Secret pages
+const secrets=[
+  ['ถ้าเบ๊บกำลังคิดถึงเค้า…','เค้าก็อยากให้เบ๊บรู้ว่า มีคนคนหนึ่งกำลังคิดถึงเบ๊บอยู่เหมือนกันนะ อยากกอด อยากคุย อยากเล่าเรื่องเล็ก ๆ ในแต่ละวันให้ฟัง ไว้เราได้เจอกันเมื่อไหร่ ขอเก็บกอดนาน ๆ เลยนะ ♡'],
+  ['ถ้าเบ๊บกำลังเหนื่อย…','พักก่อนก็ได้นะคนเก่ง ไม่จำเป็นต้องเข้มแข็งตลอดเวลาก็ได้ เค้าอยากเป็นพื้นที่เล็ก ๆ ที่เบ๊บสบายใจ เป็นคนที่รับฟัง และคอยอยู่ข้าง ๆ ในวันที่อะไร ๆ ไม่ง่ายนะ อย่าลืมใจดีกับตัวเองด้วยล่ะ'],
+  ['ถ้าเบ๊บสงสัยว่าเค้ารักแค่ไหน…','คำตอบคือรักมาก ๆ เลย มากจนอยากแบ่งเรื่องดี ๆ ทุกเรื่องให้เบ๊บได้เจอ อยากเห็นเบ๊บมีความสุข และอยากเติบโตไปด้วยกัน ความรักของเค้าอาจไม่สมบูรณ์แบบ แต่เค้าตั้งใจรักเบ๊บให้ดีที่สุดในแบบของเค้า'],
+  ['ข้อความนี้มีไว้ให้เบ๊บยิ้ม :)','ยิ้มหน่อยเร็ววว คนอะไรน่ารักขนาดนี้! ถ้าวันนี้ยังไม่มีใครบอกว่าเบ๊บเป็นคนพิเศษ เค้าขอบอกเองเลยนะ เบ๊บเป็นคนโปรดของเค้า และเค้าดีใจมากที่เราได้มีกันและกัน 💗']
+];
+$$('.secret-tab').forEach(btn=>btn.addEventListener('click',()=>{
+  $$('.secret-tab').forEach(b=>b.classList.toggle('active',b===btn));
+  const [title,body]=secrets[Number(btn.dataset.page)];
+  $('#secretPage').innerHTML=`<h3>${title}</h3>${body}`;
+}));
+
+// Photo picker: preview in this browser session; no photo is uploaded anywhere.
+$$('input[data-photo]').forEach(input=>input.addEventListener('change',()=>{
+  const file=input.files && input.files[0]; if(!file)return;
+  if(!file.type.startsWith('image/'))return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const label=input.closest('.photo');
+    let img=label.querySelector('img');
+    if(!img){img=document.createElement('img');label.appendChild(img);}
+    img.src=reader.result;
+    const caption=label.querySelector('span'); if(caption)caption.classList.add('hidden');
+  };
+  reader.readAsDataURL(file);
+}));
+$('#clearPhotos').addEventListener('click',()=>{
+  $$('label.photo').forEach(label=>{
+    const img=label.querySelector('img');if(img)img.remove();
+    const span=label.querySelector('span');if(span)span.classList.remove('hidden');
+    const input=label.querySelector('input');if(input)input.value='';
+  });
+});
+
+// Gentle floating hearts and flowers
+const symbols=['♡','✿','❀','♥','✧'];
+function makePetal(){
+  const el=document.createElement('span');el.className='petal';
+  el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  el.style.left=Math.random()*100+'%';
+  el.style.fontSize=(13+Math.random()*17)+'px';
+  el.style.setProperty('--drift',((Math.random()-.5)*180)+'px');
+  el.style.animationDuration=(9+Math.random()*8)+'s';
+  $('#petals').appendChild(el);
+  setTimeout(()=>el.remove(),18000);
+}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(makePetal,850);for(let i=0;i<8;i++)setTimeout(makePetal,i*350);}
+</script>
+</body>
+</html>
